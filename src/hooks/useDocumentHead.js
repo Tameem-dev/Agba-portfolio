@@ -21,7 +21,7 @@ function setMeta(attr, key, content) {
  */
 export default function useDocumentHead({ title, description, path = '' }) {
   useEffect(() => {
-    const fullTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — Senior Frontend Engineer`;
+    const fullTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — Software Engineer`;
     document.title = fullTitle;
 
     setMeta('name', 'description', description);

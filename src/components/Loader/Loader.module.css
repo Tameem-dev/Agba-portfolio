@@ -1,88 +1,96 @@
 .loader {
   position: fixed;
   inset: 0;
-  z-index: 1000;
-  background: var(--void);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
 }
 
-.inner {
-  width: min(420px, 84vw);
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: #000;
+}
+
+.top {
+  top: 0;
+  border-bottom: 1px solid rgba(255, 177, 92, 0.0);
+}
+
+.bottom {
+  bottom: 0;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: var(--sp-5);
+  align-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+
+.pre {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--bone-faint);
 }
 
 .brand {
-  font-family: var(--font-mono);
-  font-size: var(--fs-lg);
-  letter-spacing: 0.08em;
-  text-align: center;
-  color: var(--text);
-}
-
-.bracket {
-  color: var(--emerald);
-}
-
-.terminal {
-  min-height: 130px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.line {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.6rem, 5vw, 3.25rem);
+  color: var(--bone);
+  /* letter-spacing adds trailing space after the last glyph — pull it back */
+  margin-right: -0.32em;
   white-space: nowrap;
-  overflow: hidden;
 }
 
-.prompt {
-  color: var(--emerald);
+.rule {
+  display: block;
+  width: min(60vw, 420px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--solar), transparent);
+  transform-origin: center;
 }
 
-.cursorBlink {
-  display: inline-block;
-  width: 7px;
-  height: 12px;
-  margin-left: 4px;
-  background: var(--emerald);
-  animation: blink 0.9s steps(1) infinite;
-  vertical-align: middle;
+.meta {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 var(--edge-pad) var(--sp-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--bone-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.recDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ember);
+  animation: blink 1s steps(1) infinite;
 }
 
 @keyframes blink {
   50% { opacity: 0; }
 }
 
-.progressRow {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-}
-
-.barTrack {
-  flex: 1;
-  height: 2px;
-  background: var(--line);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.barFill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--blue), var(--emerald));
-}
-
-.percent {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--emerald);
-  width: 3.2em;
-  text-align: right;
+@media (max-width: 600px) {
+  .meta span:last-child {
+    display: none;
+  }
 }

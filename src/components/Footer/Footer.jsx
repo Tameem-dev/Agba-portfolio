@@ -1,50 +1,53 @@
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { FiArrowUp } from 'react-icons/fi';
-import { profile, socials, nav } from '../../data/content';
+import { profile, socials, nav, pages } from '../../data/content';
+import { asset } from '../../utils/asset';
 import styles from './Footer.module.css';
 
+/* End credits. */
 export default function Footer() {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const year = new Date().getFullYear();
 
   return (
     <footer className={styles.footer}>
-      <div className={`container ${styles.grid}`}>
-        <div className={styles.brandCol}>
-          <a href="#top" className={styles.logo} data-cursor="hover">
-            {profile.alias}
-          </a>
-          <p className={styles.tag}>Frontend engineer, Lagos, Nigeria.</p>
-        </div>
+      <div className={`container ${styles.credits}`}>
+        <dl className={styles.roll}>
+          <div><dt>Designed and engineered by</dt><dd>{profile.name}</dd></div>
+          <div><dt>Filmed on location in</dt><dd>{profile.location}</dd></div>
+          <div><dt>Built with</dt><dd>React, GSAP, Framer Motion and a hand-drawn canvas neural network</dd></div>
+        </dl>
 
-        <div className={styles.linksCol}>
-          <span className={styles.colLabel}>Quick links</span>
-          {nav.map((item) => (
-            <a key={item.id} href={`#${item.id}`} data-cursor="hover">{item.label}</a>
-          ))}
-        </div>
-
-        <div className={styles.linksCol}>
-          <span className={styles.colLabel}>Elsewhere</span>
-          {socials.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noreferrer" data-cursor="hover">
-              {s.label}
-            </a>
-          ))}
-        </div>
-
-        <motion.button
-          className={styles.toTop}
-          onClick={scrollTop}
-          whileHover={{ y: -3 }}
-          data-cursor="hover"
-          aria-label="Back to top"
-        >
-          <FiArrowUp />
-        </motion.button>
+        <nav className={styles.cols} aria-label="Footer">
+          <div className={styles.col}>
+            <span className={styles.colLabel}>On this site</span>
+            {nav.map((item) => (
+              <Link key={item.id} to={`/#${item.id}`} data-cursor="hover">{item.label}</Link>
+            ))}
+          </div>
+          <div className={styles.col}>
+            <span className={styles.colLabel}>Notes and experiments</span>
+            {pages.map((p) => (
+              <Link key={p.path} to={p.path} data-cursor="hover">{p.label}</Link>
+            ))}
+            <a href={asset('Resume.pdf')} target="_blank" rel="noreferrer" data-cursor="hover">Résumé</a>
+          </div>
+          <div className={styles.col}>
+            <span className={styles.colLabel}>Elsewhere</span>
+            {socials.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" data-cursor="hover">{s.label}</a>
+            ))}
+          </div>
+        </nav>
       </div>
 
+      <div className={styles.wordmark} aria-hidden="true">{profile.alias}</div>
+
       <div className={`container ${styles.bottom}`}>
-        <span>&copy; {new Date().getFullYear()} {profile.name}. Built with React, GSAP, and too much coffee.</span>
+        <span>&copy; {year} {profile.name}</span>
+        <button type="button" className={styles.toTop} onClick={scrollTop} data-cursor="hover">
+          Back to the opening <FiArrowUp aria-hidden="true" />
+        </button>
       </div>
     </footer>
   );

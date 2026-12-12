@@ -1,52 +1,70 @@
 .section {
-  padding: var(--section-pad) 0;
+  padding-block: var(--section-pad);
 }
 
 .headline {
-  font-size: clamp(1.75rem, 3.4vw, var(--fs-2xl));
-  margin-top: var(--sp-3);
-  max-width: 20ch;
+  margin-top: var(--sp-4);
+  font-size: clamp(2rem, 5vw, var(--fs-3xl));
+  font-weight: 400;
+  max-width: 18ch;
 }
 
 .grid {
-  margin-top: var(--sp-6);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--sp-4);
+  margin-top: var(--sp-7);
+  border-top: 1px solid var(--hairline-strong);
 }
 
 .card {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: var(--sp-4);
-  transition: border-color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--sp-5);
+  padding: var(--sp-5) 0;
+  border-bottom: 1px solid var(--hairline);
+  isolation: isolate;
 }
 
-.card:hover {
-  border-color: var(--blue);
-  transform: translateY(-4px);
+/* Light sweeps across the row on hover — the only decoration here */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(255, 177, 92, 0.09), rgba(111, 227, 255, 0.03) 60%, transparent);
+  opacity: 0;
+  transform: scaleX(0.3);
+  transform-origin: left;
+  transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out);
 }
 
-.index {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--blue);
+.card:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .title {
-  font-size: var(--fs-lg);
-  margin-top: var(--sp-3);
+  font-size: clamp(1.5rem, 3.4vw, var(--fs-2xl));
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  transition: transform 0.6s var(--ease-out), color 0.4s;
+}
+
+.card:hover .title {
+  transform: translateX(0.6rem);
+  color: var(--solar);
 }
 
 .text {
-  color: var(--text-muted);
+  color: var(--bone-dim);
   font-size: var(--fs-sm);
-  margin-top: var(--sp-2);
+  line-height: 1.65;
+  max-width: 44ch;
 }
 
-@media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 600px) {
-  .grid { grid-template-columns: 1fr; }
+@media (max-width: 760px) {
+  .card {
+    grid-template-columns: 1fr;
+    gap: var(--sp-2);
+  }
 }

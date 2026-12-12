@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiCheck, FiMail, FiClock, FiCalendar } from 'react-icons/fi';
+import { FiCheck, FiArrowUpRight } from 'react-icons/fi';
 import Magnetic from '../Magnetic';
+import LagosClock from '../HUD/LagosClock';
 import { profile, socials } from '../../data/content';
 import styles from './Contact.module.css';
 
@@ -17,67 +18,79 @@ export default function Contact() {
 
   const onSubmit = (data) => {
     const subject = encodeURIComponent(`Portfolio inquiry from ${data.name}`);
-    const body = encodeURIComponent(
-      `${data.message}\n\n— ${data.name} (${data.email})`
-    );
+    const body = encodeURIComponent(`${data.message}\n\n— ${data.name} (${data.email})`);
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
     setSent(true);
     reset();
-    setTimeout(() => setSent(false), 4000);
+    setTimeout(() => setSent(false), 5000);
   };
 
   return (
     <section id="contact" className={styles.section}>
+      <div className={styles.glow} aria-hidden="true" />
       <div className="container">
+        <p className="eyebrow">Final scene / Contact</p>
+        <h2 className={styles.headline}>
+          Let&rsquo;s build what <span className={styles.lit}>ships next.</span>
+        </h2>
+
         <div className={styles.top}>
-          <div>
-            <p className="eyebrow">05 — Contact</p>
-            <h2 className={styles.headline}>
-              Let's build something <span className="gradient-text">worth shipping.</span>
-            </h2>
+          <div className={styles.left}>
             <p className={styles.sub}>
-              Open to senior frontend roles, contract work, and interesting problems.
+              Open to software engineering roles, contract work and interesting problems. Tell me what
+              you&rsquo;re building and I&rsquo;ll reply within two working days.
             </p>
 
-            <div className={styles.meta}>
-              <span className={styles.metaItem}><FiClock /> WAT (UTC+1), Lagos</span>
-              <span className={styles.metaItem}><FiMail /> Replies within 24–48h</span>
-            </div>
+            <a href={`mailto:${profile.email}`} className={styles.email} data-cursor="hover" data-cursor-text="Write">
+              {profile.email}
+              <FiArrowUpRight aria-hidden="true" />
+            </a>
 
-            <div className={styles.socials}>
-              {socials.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" data-cursor="hover">
-                  {s.label}
-                </a>
-              ))}
-              <a
-                href={`mailto:${profile.email}?subject=${encodeURIComponent('Booking a call with Agba Dev')}`}
-                data-cursor="hover"
-                className={styles.calendarLink}
-              >
-                <FiCalendar /> Request a call
-              </a>
-            </div>
+            <dl className={styles.meta}>
+              <div className={styles.metaItem}>
+                <dt>Local time in Lagos</dt>
+                <dd><LagosClock /></dd>
+              </div>
+              <div className={styles.metaItem}>
+                <dt>Elsewhere</dt>
+                <dd className={styles.socials}>
+                  {socials.filter((s) => s.label !== 'Email').map((s) => (
+                    <a key={s.label} href={s.href} target="_blank" rel="noreferrer" data-cursor="hover">
+                      {s.label}
+                    </a>
+                  ))}
+                  <a href={`mailto:${profile.email}?subject=${encodeURIComponent('Booking a call with Agba Dev')}`} data-cursor="hover">
+                    Request a call
+                  </a>
+                </dd>
+              </div>
+            </dl>
           </div>
 
-          <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
+          <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate aria-label="Contact form">
             <div className={styles.field}>
+              <label htmlFor="c-name">Your name</label>
               <input
+                id="c-name"
                 type="text"
-                placeholder="Your name"
-                {...register('name', { required: 'Your name is required' })}
+                autoComplete="name"
+                aria-invalid={Boolean(errors.name)}
+                {...register('name', { required: 'Add your name so I know who to reply to.' })}
                 className={errors.name ? styles.inputError : ''}
               />
               {errors.name && <span className={styles.error}>{errors.name.message}</span>}
             </div>
 
             <div className={styles.field}>
+              <label htmlFor="c-email">Email</label>
               <input
+                id="c-email"
                 type="email"
-                placeholder="Your email"
+                autoComplete="email"
+                aria-invalid={Boolean(errors.email)}
                 {...register('email', {
-                  required: 'Your email is required',
-                  pattern: { value: /^\S+@\S+\.\S+$/, message: 'Enter a valid email' },
+                  required: 'Add an email address for the reply.',
+                  pattern: { value: /^\S+@\S+\.\S+$/, message: 'That email looks incomplete — check for a typo.' },
                 })}
                 className={errors.email ? styles.inputError : ''}
               />
@@ -85,12 +98,14 @@ export default function Contact() {
             </div>
 
             <div className={styles.field}>
+              <label htmlFor="c-message">What are you building?</label>
               <textarea
+                id="c-message"
                 rows={4}
-                placeholder="What are you building?"
+                aria-invalid={Boolean(errors.message)}
                 {...register('message', {
-                  required: 'Tell me a little about the project',
-                  minLength: { value: 10, message: 'A bit more detail helps' },
+                  required: 'Tell me a little about the project.',
+                  minLength: { value: 10, message: 'A sentence or two more helps me reply usefully.' },
                 })}
                 className={errors.message ? styles.inputError : ''}
               />
@@ -103,14 +118,15 @@ export default function Contact() {
 
             <AnimatePresence>
               {sent && (
-                <motion.div
+                <motion.p
+                  role="status"
                   className={styles.successToast}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                 >
-                  <FiCheck /> Opening your email client — send it off!
-                </motion.div>
+                  <FiCheck aria-hidden="true" /> Your email app is open with the message ready — press send there.
+                </motion.p>
               )}
             </AnimatePresence>
           </form>

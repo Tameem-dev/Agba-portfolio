@@ -1,39 +1,61 @@
+/*
+ * AGBA DEV — 2050 design tokens
+ * Palette is a teal/amber cinematic grade: cold deep-space shadows,
+ * warm solar highlights. Ion (cyan) = interactive, Solar (amber) = emphasis,
+ * Ember = rare heat. Everything else is bone on abyss.
+ */
 :root {
-  /* ---- Color: dark, engineered, three accents each with one job ---- */
-  --void: #08090b;         /* page background */
-  --graphite: #101216;     /* section alt background */
-  --surface: #16181d;      /* card surface */
-  --surface-hover: #1c1f26;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
+  /* ---- Core palette ---- */
+  --abyss: #03050c;          /* page background — deep space */
+  --hull: #080d1a;           /* raised plates */
+  --hull-2: #0d1426;         /* hover / active plates */
+  --bone: #ece7dc;           /* primary text — warm off-white like film stock */
+  --bone-dim: #a9adb8;
+  --bone-faint: #5e6578;
+  --ion: #6fe3ff;            /* interactive / links / focus */
+  --solar: #ffb15c;          /* emphasis / metrics / active */
+  --ember: #ff6a3d;          /* rare heat — recording dot, errors */
 
-  --text: #eef0f2;
-  --text-muted: #9199a4;
-  --text-faint: #5b626d;
+  --ion-soft: rgba(111, 227, 255, 0.1);
+  --solar-soft: rgba(255, 177, 92, 0.1);
+  --hairline: rgba(236, 231, 220, 0.08);
+  --hairline-strong: rgba(236, 231, 220, 0.18);
 
-  --blue: #3b82f6;      /* electric blue — interactive / links / focus */
-  --emerald: #17e9a6;   /* neon emerald — success / metrics / active state */
-  --violet: #9b6bff;    /* purple accent — rare emphasis only */
-
-  --blue-soft: rgba(59, 130, 246, 0.12);
-  --emerald-soft: rgba(23, 233, 166, 0.12);
-  --violet-soft: rgba(155, 107, 255, 0.12);
+  /* ---- Legacy aliases (sub-pages use these names) ---- */
+  --void: var(--abyss);
+  --graphite: var(--hull);
+  --surface: var(--hull);
+  --surface-hover: var(--hull-2);
+  --line: var(--hairline);
+  --line-strong: var(--hairline-strong);
+  --text: var(--bone);
+  --text-muted: var(--bone-dim);
+  --text-faint: var(--bone-faint);
+  --blue: var(--ion);
+  --emerald: var(--solar);
+  --violet: var(--ember);
+  --blue-soft: var(--ion-soft);
+  --emerald-soft: var(--solar-soft);
+  --violet-soft: rgba(255, 106, 61, 0.1);
 
   /* ---- Type ---- */
-  --font-display: 'Space Grotesk', 'Inter', sans-serif;
-  --font-body: 'Inter', -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+  --font-display: 'Unbounded Variable', 'Unbounded', system-ui, sans-serif;
+  --font-body: 'Geist Variable', 'Geist', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
 
+  /* Modular scale, ratio 1.333 (perfect fourth) */
   --fs-2xs: 0.6875rem;
   --fs-xs: 0.8125rem;
   --fs-sm: 0.9375rem;
   --fs-base: 1.0625rem;
-  --fs-lg: 1.25rem;
-  --fs-xl: 1.625rem;
-  --fs-2xl: 2.25rem;
-  --fs-3xl: 3.25rem;
-  --fs-4xl: 4.5rem;
-  --fs-5xl: 6.5rem;
+  --fs-md: 1.1875rem;
+  --fs-lg: 1.3125rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.375rem;
+  --fs-3xl: 3.125rem;
+  --fs-4xl: 4.25rem;
+  --fs-5xl: 5.625rem;
+  --fs-mega: clamp(3rem, 11.5vw, 11rem);
 
   /* ---- Spacing (8pt-derived) ---- */
   --sp-1: 0.5rem;
@@ -46,26 +68,25 @@
   --sp-8: 6.5rem;
   --sp-9: 9rem;
 
-  --section-pad: clamp(4.5rem, 10vw, 9rem);
+  --section-pad: clamp(5rem, 12vw, 10rem);
   --edge-pad: clamp(1.25rem, 5vw, 5rem);
-  --content-max: 1280px;
+  --content-max: 1360px;
+  --nav-h: 72px;
 
   /* ---- Motion ---- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --dur-fast: 0.25s;
   --dur-base: 0.5s;
   --dur-slow: 0.9s;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 24px;
+  /* Hierarchy of corners: hard edges on frames, soft on controls */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
 
-  --shadow-glow-blue: 0 0 60px -12px rgba(59, 130, 246, 0.35);
-  --shadow-glow-emerald: 0 0 60px -12px rgba(23, 233, 166, 0.3);
-  --shadow-card: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
-}
-
-@media (prefers-color-scheme: light) {
-  /* Reserved for future light-mode pass (Apple-like) — dark is the primary experience for now */
+  --shadow-glow-blue: 0 0 60px -12px rgba(111, 227, 255, 0.35);
+  --shadow-glow-emerald: 0 0 60px -12px rgba(255, 177, 92, 0.35);
+  --shadow-card: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
 }

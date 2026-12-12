@@ -1,12 +1,14 @@
 export const profile = {
   name: 'Tameem Opadijo',
   alias: 'Agba Dev',
-  role: 'Senior Frontend Engineer',
+  role: 'Software Engineer',
   email: 'opadijoadeleke2@gmail.com',
   location: 'Lagos, Nigeria',
+  // Shown in the About section. Add a url (e.g. 'https://teqvara.com') to make the name a link.
+  venture: { name: 'Teqvara', role: 'Co-founder, Co-CEO and CTO', url: '' },
   tagline:
-    "I build interfaces that feel inevitable — fast, considered, and a little alive.",
-  bio: "I'm a frontend engineer who works across React, motion, and systems thinking. I care about the 200ms between a click and a response as much as the architecture underneath it. My work moves between fintech dashboards, e-commerce experiences, and internal tools — always with the same obsession: does this feel like it was built by someone who noticed the details.",
+    "I build full-stack products — from the interface people touch to the APIs, data and AI underneath.",
+  bio: "I'm a software engineer working across the whole stack: React and Next.js on the front, Node.js and Express behind it, MongoDB and PostgreSQL underneath, and AI wired into the places it actually helps. I care about the 200ms between a click and a response as much as the architecture that makes it possible — and I build every layer with the same question in mind: does this feel like it was made by someone who noticed the details?",
 };
 
 // Edit these directly to change the numbers shown in the About section stats.
@@ -81,54 +83,76 @@ export const experience = [
   },
 ];
 
+// Grouped by layer. Add or remove tools freely — the Skills section renders whatever is here.
 export const skillCategories = [
   {
     category: 'Frontend',
-    skills: [
-      { name: 'React', level: 92, projects: 9 },
-      { name: 'JavaScript (ES6+)', level: 90, projects: 12 },
-      { name: 'CSS Modules', level: 88, projects: 10 },
-    ],
+    note: 'Interfaces, motion and the details people feel.',
+    skills: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'CSS Modules', 'Tailwind CSS', 'Framer Motion', 'GSAP'],
   },
   {
-    category: 'Animation',
-    skills: [
-      { name: 'GSAP + ScrollTrigger', level: 84, projects: 6 },
-      { name: 'Framer Motion', level: 86, projects: 8 },
-      { name: 'Lenis Smooth Scroll', level: 80, projects: 5 },
-    ],
+    category: 'Backend',
+    note: 'APIs, auth and the logic behind the screen.',
+    skills: ['Node.js', 'Express', 'REST APIs', 'Authentication'],
   },
   {
-    category: 'Performance',
-    skills: [
-      { name: 'Lighthouse Optimization', level: 85, projects: 7 },
-      { name: 'Code Splitting', level: 78, projects: 4 },
-    ],
+    category: 'Databases',
+    note: 'Data modelled to stay fast as it grows.',
+    skills: ['MongoDB', 'PostgreSQL'],
   },
   {
-    category: 'State & Data',
-    skills: [
-      { name: 'React Hook Form', level: 76, projects: 5 },
-      { name: 'localStorage / BroadcastChannel sync', level: 82, projects: 4 },
-    ],
-  },
-  {
-    category: 'Design Systems',
-    skills: [
-      { name: 'Component Architecture', level: 83, projects: 8 },
-      { name: 'Design Tokens', level: 75, projects: 5 },
-    ],
+    category: 'AI',
+    note: 'Language models built into real product flows.',
+    skills: ['LLM API integration', 'AI-powered features', 'Prompt design'],
   },
   {
     category: 'Tooling',
-    skills: [
-      { name: 'Git / GitHub', level: 88, projects: 12 },
-      { name: 'Vite', level: 87, projects: 10 },
-    ],
+    note: 'How the work gets built, tested and shipped.',
+    skills: ['Git / GitHub', 'Vite', 'Vercel'],
   },
 ];
 
 export const projects = [
+  {
+    id: 'teqvara',
+    name: 'Teqvara',
+    year: '',
+    tag: 'Tech education · Platform',
+    role: 'Co-founder, Co-CEO and CTO',
+    description:
+      'A tech education and solutions company I co-founded, helping people learn practical tech skills, build real products and grow their careers. I lead the technology and built the platform end to end.',
+    stack: [],
+    privateCode: true,
+    liveDemo: 'https://teqvara.com',
+    approach:
+      'As co-founder and CTO I lead the technology at Teqvara and built the platform end to end — from the public site to the learning and community experience behind it.',
+    features: [
+      'Learning paths with mentor-led cohorts and self-paced courses',
+      'Real projects and a community space for learners to build together',
+      'Events, resources and company pages in one platform',
+      'Accounts with log-in, plus a light and dark theme',
+    ],
+  },
+  {
+    id: 'holardhr',
+    name: 'HOLARD HR',
+    year: '',
+    tag: 'Manpower & HR · Business site',
+    description:
+      'The website for HOLARD Consulting, a Dubai-based manpower and HR company operating in the UAE since 2020 — supplying vetted workers for warehousing, logistics, facilities management, construction, hospitality and retail.',
+    stack: [],
+    privateCode: true,
+    liveDemo: 'https://holardhr.com',
+    problem:
+      'HOLARD serves two audiences at once: businesses that need vetted workers fast, and candidates looking for work in the UAE. The site has to win employer trust quickly while giving job seekers a clear path in.',
+    features: [
+      'Separate paths for employers (Hire Talent) and job seekers (Find a Job)',
+      'Industry and service pages for warehousing, logistics, facilities, construction, hospitality and retail',
+      'Clear proof points: deployment within 48 hours, 24/7 support and worker replacement within 48 hours',
+      'ISO 9001, ISO 14001 and ISO 45001 certifications, client and testimonial sections',
+      'Portals and log-in for ongoing clients and candidates',
+    ],
+  },
   {
     id: 'finflow',
     name: 'FinFlow',
@@ -372,8 +396,8 @@ export const projects = [
 ];
 
 export const stack = [
-  'React', 'Vite', 'JavaScript', 'CSS Modules', 'Framer Motion', 'GSAP',
-  'Lenis', 'Three.js', 'React Router', 'React Hook Form', 'Recharts', 'Git',
+  'TypeScript', 'React', 'Next.js', 'Node.js', 'Express', 'MongoDB',
+  'PostgreSQL', 'Tailwind CSS', 'AI integration', 'JavaScript', 'GSAP', 'Git',
 ];
 
 export const socials = [
@@ -383,9 +407,9 @@ export const socials = [
 
 export const nav = [
   { id: 'about', label: 'About', index: '01' },
-  { id: 'experience', label: 'Experience', index: '02' },
-  { id: 'skills', label: 'Skills', index: '03' },
-  { id: 'work', label: 'Work', index: '04' },
+  { id: 'work', label: 'Work', index: '02' },
+  { id: 'experience', label: 'Experience', index: '03' },
+  { id: 'skills', label: 'Skills', index: '04' },
   { id: 'contact', label: 'Contact', index: '05' },
 ];
 
@@ -441,24 +465,24 @@ export const blogPosts = [
 
 export const services = [
   {
-    title: 'Frontend Engineering',
-    text: 'End-to-end build of React interfaces — from component architecture to the last pixel of polish.',
+    title: 'Full-stack products',
+    text: 'From database schema to the last pixel: Next.js or React on the front, Node.js and Express behind it.',
   },
   {
-    title: 'Performance Optimization',
-    text: 'Bundle audits, code splitting, and render-cost fixes for apps that feel slow before they feel broken.',
+    title: 'APIs and backends',
+    text: 'REST APIs, authentication and data models in MongoDB or PostgreSQL, built to stay fast as usage grows.',
   },
   {
-    title: 'Animation & Motion',
-    text: 'GSAP, Framer Motion, and Lenis work — scroll-triggered reveals, page transitions, and micro-interactions that respect reduced-motion.',
+    title: 'AI integration',
+    text: 'Language-model features wired into real product flows — search, assistants, summaries and automation that actually help users.',
   },
   {
-    title: 'Landing Pages',
-    text: 'High-conversion marketing pages built for Lighthouse scores in the high 90s, not just good looks.',
+    title: 'Interfaces and motion',
+    text: 'React and TypeScript front ends with motion that guides, not decorates — and respects reduced-motion settings.',
   },
   {
-    title: 'Technical Consulting',
-    text: 'Code review, architecture sanity-checks, and unblocking teams stuck on a frontend decision.',
+    title: 'Performance and consulting',
+    text: 'Bundle audits, query and render fixes, code review and architecture calls for teams that need a second pair of eyes.',
   },
 ];
 

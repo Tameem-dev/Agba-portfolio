@@ -1,109 +1,173 @@
 .section {
-  padding: var(--section-pad) 0;
-  background: var(--graphite);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  padding-block: var(--section-pad);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+  align-items: end;
+  gap: var(--sp-5);
 }
 
 .headline {
-  font-size: clamp(1.75rem, 3.4vw, var(--fs-2xl));
-  margin-top: var(--sp-3);
+  margin-top: var(--sp-4);
+  font-size: clamp(2rem, 5vw, var(--fs-3xl));
+  font-weight: 400;
 }
 
 .sub {
-  color: var(--text-muted);
-  margin-top: var(--sp-2);
+  color: var(--bone-dim);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  margin-top: var(--sp-7);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(13, 20, 38, 0.55), rgba(3, 5, 12, 0.4));
+  overflow: hidden;
 }
 
 .tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  margin-top: var(--sp-5);
+  flex-direction: column;
+  padding: var(--sp-2);
+  border-right: 1px solid var(--hairline);
 }
 
 .tab {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 100px;
-  color: var(--text-muted);
-  transition: border-color 0.25s var(--ease-out), color 0.25s var(--ease-out), background 0.25s var(--ease-out);
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  text-align: left;
+  font-size: var(--fs-sm);
+  color: var(--bone-dim);
+  transition: color 0.3s var(--ease-out);
 }
 
 .tab:hover {
-  color: var(--text);
+  color: var(--bone);
 }
 
 .tabActive {
-  border-color: var(--emerald);
-  background: var(--emerald-soft);
-  color: var(--text);
+  color: var(--bone);
 }
 
-.grid {
-  margin-top: var(--sp-6);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--sp-4);
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
+.tabGlow {
+  position: absolute;
+  inset: 0;
   border-radius: var(--radius-md);
-  padding: var(--sp-4);
-  transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
-  will-change: transform;
+  background: rgba(255, 177, 92, 0.08);
+  box-shadow: inset 2px 0 0 var(--solar);
 }
 
-.card:hover {
-  border-color: var(--emerald);
-  box-shadow: var(--shadow-glow-emerald);
+.tabLabel,
+.tabCount {
+  position: relative;
 }
 
-.cardHead {
+.tabCount {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--bone-faint);
+}
+
+.tabActive .tabCount {
+  color: var(--solar);
+}
+
+.body {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: var(--sp-5);
+  padding: var(--sp-5) var(--sp-6);
+  min-height: 18rem;
+}
+
+.bodyHead {
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
 }
 
-.skillName {
-  font-size: var(--fs-base);
-  font-weight: 500;
+.layer {
+  font-size: clamp(1.75rem, 3.5vw, var(--fs-2xl));
+  font-weight: 300;
+  letter-spacing: -0.045em;
 }
 
-.skillPercent {
-  font-family: var(--font-mono);
-  color: var(--emerald);
+.note {
+  color: var(--bone-dim);
   font-size: var(--fs-sm);
+  max-width: 36ch;
 }
 
-.barTrack {
-  margin-top: var(--sp-3);
-  height: 4px;
-  border-radius: 4px;
-  background: var(--line);
-  overflow: hidden;
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
-.barFill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--blue), var(--emerald));
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(3, 5, 12, 0.5);
+  font-size: var(--fs-sm);
+  color: var(--bone);
+  transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
 }
 
-.skillMeta {
-  display: block;
-  margin-top: var(--sp-2);
-  font-size: var(--fs-xs);
-  color: var(--text-faint);
-  font-family: var(--font-mono);
+.chip:hover {
+  border-color: var(--solar);
+  box-shadow: 0 0 24px -10px var(--solar);
+}
+
+.chipDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--solar);
+  box-shadow: 0 0 8px var(--solar);
 }
 
 @media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 600px) {
-  .grid { grid-template-columns: 1fr; }
+  .head,
+  .panel {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+    scrollbar-width: none;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+  }
+
+  .tabGlow {
+    box-shadow: inset 0 -2px 0 var(--solar);
+  }
+
+  .body {
+    padding: var(--sp-4);
+    min-height: 0;
+  }
 }

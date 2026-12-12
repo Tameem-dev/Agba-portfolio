@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
-import { nav, pages, profile } from '../../data/content';
+import { nav, pages } from '../../data/content';
+import { asset } from '../../utils/asset';
+import LagosClock from '../HUD/LagosClock';
 import styles from './Nav.module.css';
 
 export default function Nav() {
   const [hidden, setHidden] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [active, setActive] = useState('about');
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
 
   const lastY = useRef(0);
@@ -25,10 +27,8 @@ export default function Nav() {
 
       requestAnimationFrame(() => {
         const y = window.scrollY;
-        const max =
-          document.documentElement.scrollHeight - window.innerHeight;
-
-        setProgress(max > 0 ? y / max : 0);
+        // Fully transparent over the hero; a soft glass only once content scrolls beneath
+        setScrolled(y > window.innerHeight * 0.85);
 
         const delta = y - lastY.current;
 
@@ -108,19 +108,13 @@ export default function Nav() {
   return (
     <>
       <motion.header
-        className={styles.nav}
+        className={`${styles.nav} ${scrolled || menuOpen ? styles.navScrolled : ''}`}
         animate={{ y: hidden && !menuOpen ? -96 : 0 }}
         transition={{
           duration: 0.4,
           ease: [0.16, 1, 0.3, 1],
         }}
       >
-        {/* Reading progress */}
-        <div
-          className={styles.progressBar}
-          style={{ transform: `scaleX(${progress})` }}
-        />
-
         <div className={styles.inner}>
           {/* Logo */}
           <Link
@@ -129,8 +123,8 @@ export default function Nav() {
             onClick={handleNavClick}
             data-cursor="hover"
           >
-            {profile.alias.split(' ')[0]}
-            <span className={styles.logoAccent}>.</span>
+            <span className={styles.logoMark} aria-hidden="true" />
+            Agba<span className={styles.logoAccent}>Dev</span>
           </Link>
 
           {/* Desktop navigation */}
@@ -165,17 +159,20 @@ export default function Nav() {
             ))}
           </nav>
 
-          {/* Desktop resume */}
+          {/* Desktop: live Lagos time + resume */}
+          <div className={styles.right}>
+          <LagosClock className={styles.clock} seconds={false} />
           <a
-            href="/Resume.pdf"
+            href={asset('Resume.pdf')}
             target="_blank"
             rel="noreferrer"
             className={styles.resumeBtn}
             data-cursor="hover"
             data-cursor-text="Open"
           >
-            Resume
+            Résumé
           </a>
+          </div>
 
           {/* Mobile menu button */}
           <button
@@ -279,7 +276,7 @@ export default function Nav() {
               </nav>
 
               <motion.a
-                href="/Resume.pdf"
+                href={asset('Resume.pdf')}
                 target="_blank"
                 rel="noreferrer"
                 className={styles.mobileResume}

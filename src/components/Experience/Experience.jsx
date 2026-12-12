@@ -9,9 +9,9 @@ export default function Experience() {
   return (
     <section id="experience" className={styles.section}>
       <div className="container">
-        <p className="eyebrow">02 — Experience</p>
-        <h2 className={styles.headline}>Where I've worked</h2>
-        <p className={styles.hint}>Click a role to see the detail behind the summary.</p>
+        <p className="eyebrow">Scene 03 / Experience</p>
+        <h2 className={styles.headline}>Where the work happened.</h2>
+        <p className={styles.hint}>Open a role for responsibilities, results and tools.</p>
 
         <div className={styles.list}>
           {experience.map((job, i) => {
@@ -19,7 +19,8 @@ export default function Experience() {
             return (
               <div key={job.company} className={styles.item}>
                 <motion.button
-                  className={styles.row}
+                  type="button"
+                  className={`${styles.row} ${open ? styles.rowOpen : ''}`}
                   onClick={() => setOpenIndex(open ? -1 : i)}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}

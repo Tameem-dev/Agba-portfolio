@@ -1,95 +1,97 @@
 import { motion } from 'framer-motion';
 import Counter from '../Counter';
-import { profile, aboutStats } from '../../data/content';
+import ScrollWords from '../HUD/ScrollWords';
+import { profile, aboutStats, skillCategories } from '../../data/content';
 import styles from './About.module.css';
 
-const VALUES = [
+const PRINCIPLES = [
   {
     title: 'Craft over speed',
     text: 'Every interface ships fast, but never at the cost of the 200ms that make it feel considered.',
   },
   {
     title: 'Systems, not screens',
-    text: 'I design component architecture the way I design UI — reusable, composable, built to outlast the first release.',
+    text: 'Component architecture designed like UI — reusable, composable, built to outlast the first release.',
   },
   {
     title: 'Show the work',
-    text: 'Case studies over claims. If I say a page is optimized, the Lighthouse score is in the repo.',
+    text: 'Case studies over claims. If a page is called optimized, the Lighthouse score is in the repo.',
   },
+];
+
+const STATS = [
+  { value: aboutStats.roles, label: 'Roles and internships' },
+  { value: aboutStats.projects, suffix: '+', label: 'Projects shipped' },
+  { value: skillCategories.reduce((n, c) => n + c.skills.length, 0), label: 'Tools across the stack' },
 ];
 
 export default function About() {
   return (
     <section id="about" className={styles.about}>
       <div className="container">
-        <motion.p
-          className="eyebrow"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          01 — About
-        </motion.p>
+        <p className="eyebrow">Scene 01 / About</p>
+
+        <ScrollWords
+          as="h2"
+          className={styles.manifesto}
+          text="I started with curiosity about why some interfaces feel good. Now I build the whole product — the screen, the server, the data and the AI behind it — and chase that feeling through every layer."
+        />
 
         <div className={styles.grid}>
-          <motion.div
-            className={styles.narrative}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <h2 className={styles.headline}>
-              I didn't start with React. I started with{' '}
-              <span className="gradient-text">curiosity about why interfaces feel good.</span>
-            </h2>
+          <div className={styles.bioCol}>
             <p className={styles.bio}>{profile.bio}</p>
             <p className={styles.bio}>
-              That curiosity turned into two internships, a growing production role, and a habit
-              of rebuilding the same idea until it earns its place in the portfolio — not because
-              it's finished, but because it's honest about what it does well.
+              That curiosity turned into two internships, a growing production role, and a habit of
+              rebuilding the same idea until it earns its place here — not because it&rsquo;s finished,
+              but because it&rsquo;s honest about what it does well.
             </p>
-          </motion.div>
+            <p className={styles.bio}>
+              I&rsquo;m also the co-founder, Co-CEO and CTO of {profile.venture.name}, where I lead
+              the technology and share responsibility for where the company goes next.
+            </p>
+          </div>
 
-          <motion.div
-            className={styles.stats}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className={styles.statCard}>
-              <Counter value={aboutStats.roles} className={styles.statNumber} />
-              <span className={styles.statLabel}>Roles &amp; internships</span>
+          <div className={styles.side}>
+            <div className={styles.venture}>
+              <span className={styles.ventureLabel}>Currently building</span>
+              {profile.venture.url ? (
+                <a href={profile.venture.url} target="_blank" rel="noreferrer" className={styles.ventureName} data-cursor="hover">
+                  {profile.venture.name}
+                </a>
+              ) : (
+                <span className={styles.ventureName}>{profile.venture.name}</span>
+              )}
+              <span className={styles.ventureRole}>{profile.venture.role}</span>
             </div>
-            <div className={styles.statCard}>
-              <Counter value={aboutStats.projects} suffix="+" className={styles.statNumber} />
-              <span className={styles.statLabel}>Shipped projects</span>
-            </div>
-            <div className={styles.statCard}>
-              <Counter value={aboutStats.tools} className={styles.statNumber} />
-              <span className={styles.statLabel}>Core tools</span>
-            </div>
-          </motion.div>
+
+          <dl className={styles.stats}>
+            {STATS.map((s) => (
+              <div key={s.label} className={styles.stat}>
+                <dt className={styles.statLabel}>{s.label}</dt>
+                <dd>
+                  <Counter value={s.value} suffix={s.suffix} className={styles.statNumber} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+          </div>
         </div>
 
-        <div className={styles.values}>
-          {VALUES.map((v, i) => (
-            <motion.div
+        <ul className={styles.principles}>
+          {PRINCIPLES.map((v, i) => (
+            <motion.li
               key={v.title}
-              className={styles.valueCard}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className={styles.principle}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.8, delay: i * 0.12 }}
             >
-              <span className={styles.valueIndex}>0{i + 1}</span>
-              <h3 className={styles.valueTitle}>{v.title}</h3>
-              <p className={styles.valueText}>{v.text}</p>
-            </motion.div>
+              <h3 className={styles.principleTitle}>{v.title}</h3>
+              <p className={styles.principleText}>{v.text}</p>
+            </motion.li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

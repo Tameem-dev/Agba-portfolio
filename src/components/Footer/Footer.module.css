@@ -1,83 +1,119 @@
 .footer {
-  border-top: 1px solid var(--line);
-  padding-top: var(--sp-7);
+  position: relative;
+  border-top: 1px solid var(--hairline);
+  padding-top: var(--sp-8);
+  overflow: hidden;
 }
 
-.grid {
+.credits {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr auto;
-  gap: var(--sp-5);
-  padding-bottom: var(--sp-6);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--sp-7);
 }
 
-.brandCol {
+.roll {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
+  gap: var(--sp-4);
 }
 
-.logo {
-  font-family: var(--font-mono);
-  font-size: var(--fs-lg);
-  font-weight: 600;
-}
-
-.tag {
+.roll dt {
   font-size: var(--fs-xs);
-  color: var(--text-faint);
+  color: var(--bone-faint);
 }
 
-.linksCol {
+.roll dd {
+  margin-top: 0.2rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  max-width: 28ch;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+
+.col {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
+  gap: 0.55rem;
 }
 
-.linksCol a:hover {
-  color: var(--emerald);
+.col a {
+  width: fit-content;
+  font-size: var(--fs-sm);
+  color: var(--bone-dim);
+  transition: color 0.3s;
+}
+
+.col a:hover {
+  color: var(--solar);
 }
 
 .colLabel {
-  font-family: var(--font-mono);
-  font-size: var(--fs-2xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-faint);
-  margin-bottom: 4px;
+  font-size: var(--fs-xs);
+  color: var(--bone-faint);
+  margin-bottom: 0.4rem;
 }
 
-.toTop {
-  align-self: start;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text);
-}
-
-.toTop:hover {
-  border-color: var(--emerald);
-  color: var(--emerald);
+/* Oversized wordmark bleeding off the bottom of the frame */
+.wordmark {
+  margin-top: var(--sp-8);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 17vw, 17rem);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 0.8;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 231, 220, 0.14);
+  background: linear-gradient(180deg, transparent 30%, rgba(255, 177, 92, 0.2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+  margin-bottom: -0.12em;
 }
 
 .bottom {
-  border-top: 1px solid var(--line);
-  padding: var(--sp-4) 0;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-block: var(--sp-4);
+  border-top: 1px solid var(--hairline);
   font-size: var(--fs-xs);
-  color: var(--text-faint);
+  color: var(--bone-faint);
+  background: var(--abyss);
 }
 
-@media (max-width: 760px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
+.toTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-size: var(--fs-xs);
+  color: var(--bone-dim);
+  transition: color 0.3s;
+}
+
+.toTop:hover {
+  color: var(--solar);
+}
+
+@media (max-width: 900px) {
+  .credits {
+    grid-template-columns: 1fr;
   }
-  .toTop {
-    grid-column: span 2;
-    justify-self: end;
+}
+
+@media (max-width: 560px) {
+  .cols {
+    grid-template-columns: 1fr 1fr;
   }
 }

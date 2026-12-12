@@ -1,30 +1,12 @@
 import { useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import {
-  FiArrowLeft,
-  FiGithub,
-  FiExternalLink,
-} from 'react-icons/fi';
+import { FiArrowLeft, FiGithub, FiExternalLink, FiLock } from 'react-icons/fi';
 
 import { projects } from '../../data/content';
 import styles from './CaseStudy.module.css';
 
-import finflow from '../../assets/finflow.png';
-import nocturne from '../../assets/nocturne.png';
-import devbridge from '../../assets/devbridge.png';
-import foodbridge from '../../assets/foodbridge.png';
-import chucksKitchen from "../../assets/chucks-kitchen.png";
-import estatein from '../../assets/estatien.png';
-
-const projectImages = {
-  finflow,
-  nocturne,
-  devbridge,
-  foodbridge,
-  'chucks-kitchen': chucksKitchen,
-  estatein,
-};
+import { projectImages } from '../../data/images';
 
 const fadeUp = {
   initial: {
@@ -65,7 +47,7 @@ export default function CaseStudy() {
    * send the user back to the Work page.
    */
   if (!project) {
-    return <Navigate to="/work" replace />;
+    return <Navigate to="/#work" replace />;
   }
 
   const prev =
@@ -89,7 +71,7 @@ export default function CaseStudy() {
 
         {/* Back to all projects */}
         <Link
-          to="/work"
+          to="/#work"
           className={styles.back}
           data-cursor="hover"
         >
@@ -103,7 +85,7 @@ export default function CaseStudy() {
           className={styles.header}
         >
           <span className={styles.tag}>
-            {project.tag} — {project.year}
+            {project.tag}{project.year ? ` — ${project.year}` : ''}{project.role ? ` — ${project.role}` : ''}
           </span>
 
           <h1 className={styles.title}>
@@ -130,6 +112,14 @@ export default function CaseStudy() {
               </a>
             )}
 
+            {/* Private repository */}
+            {project.privateCode && (
+              <span className={styles.linkBtnDisabled} title="Client or company code — not public">
+                <FiLock />
+                <span>Code is private</span>
+              </span>
+            )}
+
             {/* Live Demo */}
             {project.liveDemo ? (
               <a
@@ -140,7 +130,7 @@ export default function CaseStudy() {
                 data-cursor="hover"
               >
                 <FiExternalLink />
-                <span>Live demo</span>
+                <span>{project.privateCode ? 'Visit the live site' : 'Live demo'}</span>
               </a>
             ) : (
               <span

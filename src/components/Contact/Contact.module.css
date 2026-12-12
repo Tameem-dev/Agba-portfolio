@@ -214,3 +214,20 @@
     align-self: stretch;
   }
 }
+
+.waIcon {
+  color: #25d366;
+  flex: none;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.formNote {
+  font-size: var(--fs-xs);
+  color: var(--bone-faint);
+  margin-top: -0.5rem;
+}

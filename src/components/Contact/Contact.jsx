@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiCheck, FiArrowUpRight } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
 import Magnetic from '../Magnetic';
 import LagosClock from '../HUD/LagosClock';
 import { profile, socials } from '../../data/content';
@@ -16,13 +17,20 @@ export default function Contact() {
   } = useForm();
   const [sent, setSent] = useState(false);
 
+  const waLink = (text) => `https://wa.me/${profile.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+
+  // Messages go straight to WhatsApp, pre-filled — the visitor just presses send there.
   const onSubmit = (data) => {
-    const subject = encodeURIComponent(`Portfolio inquiry from ${data.name}`);
-    const body = encodeURIComponent(`${data.message}\n\n— ${data.name} (${data.email})`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    const lines = [
+      `Hi Tameem, I'm ${data.name}.`,
+      '',
+      data.message,
+    ];
+    if (data.email) lines.push('', `Email: ${data.email}`);
+    window.open(waLink(lines.join('\n')), '_blank', 'noopener,noreferrer');
     setSent(true);
     reset();
-    setTimeout(() => setSent(false), 5000);
+    setTimeout(() => setSent(false), 6000);
   };
 
   return (
@@ -37,12 +45,20 @@ export default function Contact() {
         <div className={styles.top}>
           <div className={styles.left}>
             <p className={styles.sub}>
-              Open to software engineering roles, contract work and interesting problems. Tell me what
-              you&rsquo;re building and I&rsquo;ll reply within two working days.
+              Open to software engineering roles, contract work and interesting problems. Message me on
+              WhatsApp — tell me what you&rsquo;re building and I&rsquo;ll get back to you.
             </p>
 
-            <a href={`mailto:${profile.email}`} className={styles.email} data-cursor="hover" data-cursor-text="Write">
-              {profile.email}
+            <a
+              href={waLink('Hi Tameem, I found your portfolio and would like to talk about a project.')}
+              target="_blank"
+              rel="noreferrer"
+              className={styles.email}
+              data-cursor="hover"
+              data-cursor-text="Chat"
+            >
+              <FaWhatsapp aria-hidden="true" className={styles.waIcon} />
+              {profile.phoneDisplay}
               <FiArrowUpRight aria-hidden="true" />
             </a>
 
@@ -52,16 +68,19 @@ export default function Contact() {
                 <dd><LagosClock /></dd>
               </div>
               <div className={styles.metaItem}>
-                <dt>Elsewhere</dt>
+                <dt>Other ways to reach me</dt>
                 <dd className={styles.socials}>
-                  {socials.filter((s) => s.label !== 'Email').map((s) => (
+                  <a href={waLink('Hi Tameem, can we schedule a call?')} target="_blank" rel="noreferrer" data-cursor="hover">
+                    Book a call on WhatsApp
+                  </a>
+                  <a href={`mailto:${profile.email}`} data-cursor="hover">
+                    {profile.email}
+                  </a>
+                  {socials.filter((s) => !['Email', 'WhatsApp'].includes(s.label)).map((s) => (
                     <a key={s.label} href={s.href} target="_blank" rel="noreferrer" data-cursor="hover">
                       {s.label}
                     </a>
                   ))}
-                  <a href={`mailto:${profile.email}?subject=${encodeURIComponent('Booking a call with Agba Dev')}`} data-cursor="hover">
-                    Request a call
-                  </a>
                 </dd>
               </div>
             </dl>
@@ -82,14 +101,13 @@ export default function Contact() {
             </div>
 
             <div className={styles.field}>
-              <label htmlFor="c-email">Email</label>
+              <label htmlFor="c-email">Email (optional)</label>
               <input
                 id="c-email"
                 type="email"
                 autoComplete="email"
                 aria-invalid={Boolean(errors.email)}
                 {...register('email', {
-                  required: 'Add an email address for the reply.',
                   pattern: { value: /^\S+@\S+\.\S+$/, message: 'That email looks incomplete — check for a typo.' },
                 })}
                 className={errors.email ? styles.inputError : ''}
@@ -113,8 +131,9 @@ export default function Contact() {
             </div>
 
             <Magnetic as="button" type="submit" className={styles.submit} disabled={isSubmitting} data-cursor="hover">
-              Send message
+              <FaWhatsapp aria-hidden="true" /> Send on WhatsApp
             </Magnetic>
+            <p className={styles.formNote}>Opens WhatsApp with your message ready to send.</p>
 
             <AnimatePresence>
               {sent && (
@@ -125,7 +144,7 @@ export default function Contact() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                 >
-                  <FiCheck aria-hidden="true" /> Your email app is open with the message ready — press send there.
+                  <FiCheck aria-hidden="true" /> WhatsApp is open with your message ready — press send there.
                 </motion.p>
               )}
             </AnimatePresence>

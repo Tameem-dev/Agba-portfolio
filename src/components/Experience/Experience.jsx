@@ -54,21 +54,24 @@ export default function Experience() {
                             {job.responsibilities.map((r) => <li key={r}>{r}</li>)}
                           </ul>
                         </div>
+                        {job.achievements?.length > 0 && (
                         <div className={styles.detailCol}>
                           <h4 className={styles.detailLabel}>Achievements</h4>
                           <ul className={styles.detailList}>
                             {job.achievements.map((a) => <li key={a}>{a}</li>)}
                           </ul>
                         </div>
+                        )}
+                        {(job.technologies?.length > 0 || job.metrics?.length > 0) && (
                         <div className={styles.detailCol}>
-                          <h4 className={styles.detailLabel}>Technologies</h4>
+                          {job.technologies?.length > 0 && <h4 className={styles.detailLabel}>Technologies</h4>}
                           <div className={styles.techPills}>
-                            {job.technologies.map((t) => (
+                            {job.technologies?.map((t) => (
                               <span key={t} className={styles.techPill}>{t}</span>
                             ))}
                           </div>
                           <div className={styles.metricsRow}>
-                            {job.metrics.map((m) => (
+                            {job.metrics?.map((m) => (
                               <div key={m.label} className={styles.metric}>
                                 <span className={styles.metricValue}>{m.value}</span>
                                 <span className={styles.metricLabel}>{m.label}</span>
@@ -76,6 +79,7 @@ export default function Experience() {
                             ))}
                           </div>
                         </div>
+                        )}
                       </div>
                     </motion.div>
                   )}

@@ -123,8 +123,7 @@ export default function Nav() {
             onClick={handleNavClick}
             data-cursor="hover"
           >
-            <span className={styles.logoMark} aria-hidden="true" />
-            Agba<span className={styles.logoAccent}>Dev</span>
+            Agba <span className={styles.logoAccent}>Dev</span>
           </Link>
 
           {/* Desktop navigation */}

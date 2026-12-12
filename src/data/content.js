@@ -3,6 +3,9 @@ export const profile = {
   alias: 'Agba Dev',
   role: 'Software Engineer',
   email: 'opadijoadeleke2@gmail.com',
+  // International format, digits only — used for WhatsApp links
+  whatsapp: '2347085338022',
+  phoneDisplay: '+234 708 533 8022',
   location: 'Lagos, Nigeria',
   // Shown in the About section. Add a url (e.g. 'https://teqvara.com') to make the name a link.
   venture: { name: 'Teqvara', role: 'Co-founder, Co-CEO and CTO', url: '' },
@@ -13,16 +16,34 @@ export const profile = {
 
 // Edit these directly to change the numbers shown in the About section stats.
 export const aboutStats = {
-  roles: 3,
+  roles: 4,
   projects: 10,
   tools: 12,
 };
 
 export const experience = [
   {
+    role: 'Co-founder, Co-CEO and CTO',
+    company: 'Teqvara — Software Engineer',
+    period: 'Present',
+    summary:
+      'Software engineer and co-founder of Teqvara, a tech education and solutions company. I lead the technology and built the platform end to end.',
+    responsibilities: [
+      'Lead technology and engineering for the company as CTO.',
+      'Built the Teqvara platform end to end, from the interface to the backend.',
+      'Share responsibility for company direction and operations as Co-CEO.',
+    ],
+    achievements: [
+      'Launched teqvara.com with learning paths, mentor-led cohorts, self-paced courses, projects and community.',
+    ],
+    // Add the tools you use at Teqvara here and they appear as pills
+    technologies: [],
+    metrics: [],
+  },
+  {
     role: 'Frontend Developer',
     company: 'Marusoft Technology Limited',
-    period: 'Present',
+    period: 'Jan 2025 – 2026',
     summary:
       'Building and maintaining production React interfaces, owning component architecture and performance across the frontend surface.',
     responsibilities: [
@@ -43,7 +64,7 @@ export const experience = [
   {
     role: 'Frontend Developer Intern',
     company: 'Codveda Technology',
-    period: 'Internship',
+    period: '2026 · Internship',
     summary:
       'Shipped seven client-facing projects spanning Lighthouse-optimized landing pages, GSAP-driven motion, and React applications.',
     responsibilities: [
@@ -64,7 +85,7 @@ export const experience = [
   {
     role: 'Frontend Developer Intern',
     company: 'Trueminds Innovation Limited',
-    period: 'Internship',
+    period: '2025 · Internship',
     summary:
       'Worked across UI implementation and responsive layout systems for client products, from first component to shipped page.',
     responsibilities: [
@@ -402,6 +423,7 @@ export const stack = [
 
 export const socials = [
   { label: 'GitHub', href: 'https://github.com/Tameem-dev' },
+  { label: 'WhatsApp', href: 'https://wa.me/2347085338022' },
   { label: 'Email', href: 'mailto:opadijoadeleke2@gmail.com' },
 ];
 
@@ -424,41 +446,41 @@ export const githubUsername = 'Tameem-dev';
 export const blogPosts = [
   {
     slug: 'css-modules-over-tailwind',
-    title: 'Why I still reach for CSS Modules over Tailwind',
-    category: 'CSS',
+    title: 'CSS Modules vs. utility-first CSS: a maintainability trade-off',
+    category: 'Frontend architecture',
     date: '2026-04-02',
     excerpt:
-      'Tailwind is fast to write and slow to read. Here is why CSS Modules keep winning on the projects where the design has to feel considered, not assembled.',
+      'Utility classes optimise for writing speed; scoped stylesheets optimise for reading and review. When the second matters more, and how I decide.',
     body: [
-      "Every few months I try Tailwind again on a side project, and every few months I go back to CSS Modules before the project is finished. It is not a religious stance — Tailwind is genuinely fast for prototyping. The problem shows up later, once a component has real states: hover, focus, disabled, loading, error, dark mode, reduced motion. At that point a className string turns into a paragraph, and the actual visual logic of the component gets harder to read than the component's own JSX.",
-      "CSS Modules keep that logic where it belongs — in a stylesheet, scoped to the component, with real selectors and real cascade. When I open Hero.module.css six months later, I can read the intent of a rule in one line instead of decoding a wall of utility classes. That readability matters more to me than the extra file per component.",
-      "The real argument for Tailwind is team consistency at scale — a shared utility vocabulary across many contributors. On solo or small-team portfolio-grade work, where the design language is the differentiator, I would rather own the cascade directly.",
+      'Utility-first CSS frameworks such as Tailwind are excellent for prototyping: the feedback loop is short and the vocabulary is shared across a team. The cost appears later, once a component carries real state — hover, focus, disabled, loading, error, dark mode and reduced motion. At that point the class list becomes the densest part of the component, and the visual logic is harder to review than the JSX around it.',
+      'CSS Modules keep that logic in a stylesheet scoped to the component, with real selectors and an explicit cascade. A rule can be read and reviewed in isolation, diffs stay small, and the design intent survives six months of changes. The trade-off is one more file per component, which I consider cheap for long-lived interfaces.',
+      'The strongest case for utility-first CSS is consistency across many contributors. My rule of thumb: large teams with a stable design system benefit from a shared utility vocabulary; products where the visual language is a differentiator benefit from owning the cascade directly. I use both, and choose per project.',
     ],
   },
   {
     slug: 'broadcastchannel-realtime-without-backend',
-    title: 'Faking realtime with BroadcastChannel (no backend required)',
-    category: 'Architecture',
+    title: 'Prototyping real-time features with the BroadcastChannel API',
+    category: 'Systems design',
     date: '2026-03-14',
     excerpt:
-      'FoodBridge and DevBridge both needed to feel live across tabs with zero backend. The BroadcastChannel API did almost all of the work.',
+      'How FoodBridge and DevBridge simulate live updates across tabs with one event channel — and where this approach stops being appropriate.',
     body: [
-      "A recurring request in my portfolio projects has been \"make it feel live\" — dashboards that update when another tab changes something, without me standing up a backend just to prove the frontend architecture works. The BroadcastChannel API turned out to be the right-sized tool for that: any tab on the same origin can post a message, and every other open tab on that origin receives it instantly.",
-      "The pattern I landed on: a single LiveDataContext wraps a BroadcastChannel instance, exposes a publish function, and subscribes once on mount. Every feature — listing status changes, admin moderation actions, notification toasts — publishes through that one channel instead of managing its own event system.",
-      "The honest limitation: this only works across tabs on the same browser, same origin. It is a frontend architecture demo, not a substitute for websockets or server-sent events in production. I say that explicitly in every case study that uses it, because presenting a client-side simulation as a real backend would be dishonest about what the project actually does.",
+      'Several projects needed to demonstrate live behaviour — dashboards that react when another session changes data — before a backend existed. The BroadcastChannel API is a good fit for that stage: any tab on the same origin can publish a message and every other tab on that origin receives it immediately.',
+      'The design is a single LiveDataContext that owns one BroadcastChannel, exposes a publish function and subscribes once on mount. Every feature — status changes, moderation actions, notifications — publishes through that channel instead of maintaining its own event system, which keeps the event contract in one place and makes the later move to a server transport a contained change.',
+      'The limitation is explicit: this works only across tabs in the same browser and origin. It is a prototyping and architecture technique, not a replacement for WebSockets or server-sent events in production, and each case study that uses it says so.',
     ],
   },
   {
     slug: 'sticky-position-overflow-bug',
-    title: 'The sticky-position bug that was never about position: sticky',
+    title: 'Debugging a position: sticky failure caused by an ancestor’s overflow',
     category: 'Debugging',
     date: '2026-02-08',
     excerpt:
-      'A property detail sidebar refused to stick. The fix had nothing to do with the sticky rule itself.',
+      'A sidebar that refused to stick, a root cause three levels up the DOM, and the checklist I now use for layout bugs.',
     body: [
-      "On Estatein, a property detail sidebar was supposed to stay pinned while the surrounding content scrolled. It did not move at all — behaved like static positioning no matter what I changed on the sticky element itself.",
-      "The actual cause was three levels up: a parent container had overflow: hidden set for an unrelated reason (clipping a decorative background shape). Any ancestor with a defined overflow value other than visible breaks the sticky containing block, and the browser gives no warning about it.",
-      "The fix was to remove the overflow rule from that ancestor and scope the clipping to a more specific child element instead. The lesson that stuck: when position: sticky does nothing, stop looking at the sticky element and start walking up the DOM tree.",
+      'On Estatein, a property-detail sidebar was meant to stay pinned while the main content scrolled. It behaved as if it were statically positioned regardless of changes to the sticky element itself.',
+      'The root cause was an ancestor three levels up with overflow: hidden, added earlier to clip a decorative background shape. Any ancestor with an overflow value other than visible changes the scrolling container that sticky positioning is resolved against, and the browser gives no warning.',
+      'The fix was to remove the overflow rule from that ancestor and move the clipping to the decorative element alone. The broader lesson: when a CSS property appears to do nothing, inspect the containing context — ancestors, stacking contexts and scroll containers — before changing the element itself.',
     ],
   },
 ];

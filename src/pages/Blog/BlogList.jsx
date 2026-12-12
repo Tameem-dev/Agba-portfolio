@@ -28,9 +28,9 @@ export default function BlogList() {
   return (
     <main className={styles.page}>
       <div className="container">
-        <p className="eyebrow">Writing</p>
-        <h1 className={styles.title}>Notes from the build</h1>
-        <p className={styles.sub}>Short, specific write-ups — real bugs, real tradeoffs, no filler.</p>
+        <p className="eyebrow">Engineering notes</p>
+        <h1 className={styles.title}>Engineering write-ups</h1>
+        <p className={styles.sub}>Technical notes on architecture decisions, debugging and the trade-offs behind the software I build.</p>
 
         <div className={styles.controls}>
           <input

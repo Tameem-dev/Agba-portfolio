@@ -5,7 +5,6 @@ import {
   FiBriefcase, FiLink, FiSearch,
 } from 'react-icons/fi';
 import { githubUsername } from '../../data/content';
-import useDocumentHead from '../../hooks/useDocumentHead';
 import styles from './GitHubDashboard.module.css';
 
 const SORTS = {
@@ -24,11 +23,6 @@ function timeAgo(iso) {
 }
 
 export default function GitHubDashboard() {
-  useDocumentHead({
-    title: 'GitHub',
-    description: `Live GitHub activity, repositories, and contribution graph for @${githubUsername}.`,
-    path: '/github',
-  });
 
   const [profile, setProfile] = useState(null);
   const [allRepos, setAllRepos] = useState([]);

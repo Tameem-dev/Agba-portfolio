@@ -1,6 +1,5 @@
 import { useEffect, useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import useDocumentHead from '../../hooks/useDocumentHead';
 import styles from './Playground.module.css';
 
 const JsRuntime = lazy(() => import('./tools/JsRuntime'));
@@ -22,7 +21,6 @@ const TOOLS = [
 export default function Playground() {
   const [active, setActive] = useState('runtime');
   const tool = TOOLS.find((t) => t.key === active);
-  useDocumentHead({ title: 'Playground', description: 'An engineering playground: JavaScript runtime, API client, algorithm visualizer, regex lab, JSON and JWT tools, and a web sandbox.' });
 
   useEffect(() => {
     window.scrollTo(0, 0);

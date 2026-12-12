@@ -118,7 +118,7 @@ export default function Work() {
                 {projectImages[p.id] && (
                   <img
                     src={projectImages[p.id]}
-                    alt=""
+                    alt={`${p.name} — ${p.tag} built by Tameem Opadijo`}
                     className={styles.shotImg}
                     loading={i < 2 ? 'eager' : 'lazy'}
                     decoding="async"

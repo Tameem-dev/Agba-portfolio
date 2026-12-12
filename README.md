@@ -52,3 +52,12 @@ pick it up automatically.
 - The neural network computes its connections once and only projects and draws each frame;
   it pauses when off-screen or in a background tab and draws one still frame under reduced motion.
 - Vendor code is split into stable `react`, `motion` and `gsap` chunks; sub-pages are lazy-loaded.
+
+## SEO
+
+- `src/data/seo.js` holds every page's title, description and structured data (JSON-LD for
+  you as a Person, Teqvara, each project and each post). Change `SITE_URL` there if the domain changes.
+- `npm run build` runs `scripts/prerender-seo.mjs` after Vite. It writes a real HTML file per
+  route (`dist/work/teqvara/index.html`, …) with that page's tags and text baked in, plus
+  `sitemap.xml` and `robots.txt`. New projects and posts are picked up automatically.
+- Social preview image: `public/og-image.jpg` (1200×630).

@@ -9,12 +9,9 @@ import Work from '../components/Work/Work';
 import Services from '../components/Services/Services';
 import Testimonials from '../components/Testimonials/Testimonials';
 import Contact from '../components/Contact/Contact';
-import useDocumentHead from '../hooks/useDocumentHead';
-import { profile } from '../data/content';
 
 export default function Home({ ready }) {
   const location = useLocation();
-  useDocumentHead({ description: `${profile.name} (${profile.alias}) — ${profile.role} in Lagos. ${profile.tagline}` });
 
   useEffect(() => {
     if (!location.hash) return undefined;

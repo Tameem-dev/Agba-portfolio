@@ -11,7 +11,7 @@ export const profile = {
   venture: { name: 'Teqvara', role: 'Co-founder, Co-CEO and CTO', url: '' },
   tagline:
     "I build full-stack products — from the interface people touch to the APIs, data and AI underneath.",
-  bio: "I'm a software engineer working across the whole stack: React and Next.js on the front, Node.js and Express behind it, MongoDB and PostgreSQL underneath, and AI wired into the places it actually helps. I care about the 200ms between a click and a response as much as the architecture that makes it possible — and I build every layer with the same question in mind: does this feel like it was made by someone who noticed the details?",
+  bio: "I'm a software engineer based in Lagos, Nigeria, working across the whole stack: React and Next.js on the front, Node.js and Express behind it, MongoDB and PostgreSQL underneath, and AI wired into the places it actually helps. I care about the 200ms between a click and a response as much as the architecture that makes it possible — and I build every layer with the same question in mind: does this feel like it was made by someone who noticed the details?",
 };
 
 // Edit these directly to change the numbers shown in the About section stats.

@@ -6,6 +6,7 @@ import Cursor from './components/Cursor/Cursor';
 import Nav from './components/Nav/Nav';
 import Footer from './components/Footer/Footer';
 import Home from './pages/Home';
+import Seo from './components/Seo';
 
 const CaseStudy = lazy(() => import('./pages/CaseStudy/CaseStudy'));
 const GitHubDashboard = lazy(() => import('./pages/GitHubDashboard/GitHubDashboard'));
@@ -39,6 +40,7 @@ export default function App() {
     <ErrorBoundary>
       <Router>
         <ScrollToTop />
+        <Seo />
         <Loader onDone={handleDone} />
         <div className="noise-overlay" aria-hidden="true" />
         <div className="vignette" aria-hidden="true" />
